@@ -11,7 +11,10 @@
     namespace improvement.  Use of Python 'package' might be better,
     but I'm not sure how to do this.
 """
-from scharfsandhiWrapper import wrapper
+try:
+ from .scharfsandhiWrapper import wrapper
+except ImportError:  # direct script execution (preverb1a.py, test_nR_pfx.py)
+ from scharfsandhiWrapper import wrapper
 import re
 
 def set_memberP( c, s):
@@ -59,7 +62,7 @@ def sandhiSplit( x):
   <p>
   Note that the '/' is an artificial 'Sandhi-blocking' character.
  """
- dbg = False
+ dbg = False  # noqa: F841
  a = [] # list of strings 
  INITIAL = 0
  SKT = 1
@@ -77,7 +80,7 @@ def sandhiSplit( x):
  xarr =  x
  ilen = len(x)
  state = INITIAL
- more = True
+ more = True  # noqa: F841
  y = "" # list of characters
  #c = ""
  ipos = 0
@@ -226,7 +229,7 @@ sktupadhmaniya = "V"
 #sktroot = "§" #{opt v}
 
 cantamax = 27
-CAntaPadary = ["" for x in xrange(0,cantamax+1)]
+CAntaPadary = ["" for x in range(0,cantamax+1)]
 CAntaPadary[1] = "aqac"
 CAntaPadary[2] = "Awac"
 CAntaPadary[3] = "Alac"
@@ -257,7 +260,7 @@ CAntaPadary[27] = "zWac"
 
 # Pradi array of strings: prefixes
 pradimax = 27
-Pradi = [" " for x in xrange(0,27+1)]
+Pradi = [" " for x in range(0,27+1)]
 Pradi[1] = "pra"
 Pradi[2] = "parA"
 Pradi[3] = "apa"
@@ -415,8 +418,8 @@ maxsthana = 5
 # Soundary is 2-dimensional array of strings of dimension
 # (1+maxsthana) (by 1+maxyatna)
 Soundary = []
-for i in xrange(0,1+maxsthana):
- Soundary.append(['' for j in xrange(0,1+maxyatna)])
+for i in range(0,1+maxsthana):
+ Soundary.append(['' for j in range(0,1+maxyatna)])
 # constants for first coord of Soundary
 ikanthya = 1
 italavya = 2
@@ -654,9 +657,9 @@ class ScharfSandhi(object):
   #  Sep 5, 2015. set flag lopah_v=False. (used by lopahsakalyasya method)
   """
   #Answer = ""
-  Yes = "Y"
-  No = "N"
-  error = 0
+  Yes = "Y"  # noqa: F841
+  No = "N"  # noqa: F841
+  error = 0  # noqa: F841
   #  initialize external flags to false.
   self.External = False
   self.Compound = False
@@ -1573,7 +1576,7 @@ class ScharfSandhi(object):
 
   if (self.Index > 2):
    temp = identify(self.Linary[self.Index - 2])
-   Sthana = temp[0]
+   Sthana = temp[0]  # noqa: F841
    Yatna = temp[1]
    if (Yatna == ihrasva) and (set_memberP(self.Linary[self.Index - 1], KNam)) and (set_memberP(self.Linary[self.Index + 1], Ac)):
     # ejf: By assumption, Isthana1,Iyatna1 refers to the last letter in
@@ -1747,7 +1750,7 @@ class ScharfSandhi(object):
    if (self.Index + 2 < self.linmax):
     if set_memberP(self.Linary[self.Index + 2], Tu_and_skts):
      temp = identify(self.Linary[self.Index + 2])
-     Isthana = temp[0]
+     Isthana = temp[0]  # noqa: F841
      Iyatna = temp[1]
      self.Linary[self.Index + 2] = Soundary[italavya][Iyatna]
 
@@ -1774,7 +1777,7 @@ class ScharfSandhi(object):
    if (self.Index + 2 < self.linmax):
     if set_memberP(self.Linary[self.Index + 2], Tu_and_skts):
      temp = identify(self.Linary[self.Index + 2])
-     Isthana = temp[0]
+     Isthana = temp[0]  # noqa: F841
      Iyatna = temp[1]
      #self.Linary[self.Index + 1] = Soundary[imurdhanya][self.Iyatna2]  # redundant
      self.Linary[self.Index + 2] = Soundary[imurdhanya][Iyatna]
@@ -2082,16 +2085,17 @@ class ScharfSandhi(object):
   #Inextsp = 0
   IPrev = 0
   #IPrevSpace = 0
-  I = 0
+  NxtPada1 = ""  # cross-iteration local (F821 guard)
+  I = 0  # noqa: F841
   # PMS: the first character in Linary should not be a word boundary
   if (False): # dbg
    j0=-1
-   print "Linary=",self.Linary
-   for j in xrange(0,len(self.Linary)):
+   print("Linary=",self.Linary)
+   for j in range(0,len(self.Linary)):
     if self.Linary[j]!=' ':
      j0=j
      break
-   print "sandhimain, j0=",j0
+   print("sandhimain, j0=",j0)
   # find first Padbound, by searching Linary starting at index 2.
   # ejf.  Initialize self.Index to 1, so that, in the while loop,
   # the first call to nxtposary will have '2' as 2nd parameter.

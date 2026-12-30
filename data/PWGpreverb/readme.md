@@ -1,4 +1,4 @@
-_Created: 10-10-2016 · Last updated: 05-09-2026_
+_Created: 10-10-2016 · Last updated: 30-12-2026_
 
 
 ##Identify preverbs in PWG
@@ -114,6 +114,24 @@ pravinis 1 praviRis (0)
 
 The numbers in parens are counts of the nR sandhi form that occur as
 prefixes in preverb1a.txt.
+
+### Resolution (issue #15, 30-12-2026)
+
+Those 29 cases are **not** prefix typos: nR (Aṣṭādhyāyī 8.4.17) is conditioned
+by the following root, not by the upasarga in isolation, and `preverb1a.py`
+already applies `sandhi_nR` only where `PreverbSandhi.nR_sandhi_filter`
+(`do_apply` / `dont_apply`) records MW attestation.  All 29 prefix+root pairs
+are in `dont_apply`, so the PWG/MW spellings are kept.
+
+`test_nR_pfx.py` is now context-aware (Python 3) and writes before/after
+headword evidence instead of prefix-only false positives:
+
+```
+python3 test_nR_pfx.py preverb1a.txt test_nR_pfx_verified.txt --check
+python3 -m unittest discover -s . -p 'test_issue15_*.py' -v
+```
+
+Full 29-row before/after table: [ISSUE15_NR_SANDHI_EVIDENCE.md](https://github.com/sanskrit-lexicon/alternateheadwords/blob/main/data/PWGpreverb/ISSUE15_NR_SANDHI_EVIDENCE.md).
 
 ## stop consideration of compare.txt
 Per discussion in [issue 12](https://github.com/sanskrit-lexicon/alternateheadwords/issues/12), we've agreed to stop developement of PWGehw3.
