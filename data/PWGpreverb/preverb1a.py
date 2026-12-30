@@ -5,8 +5,12 @@
 """
 import sys, re
 import codecs
-from scharfsandhi import ScharfSandhi
-from sandhi_nR import sandhi_nR
+try:
+ from .scharfsandhi import ScharfSandhi
+ from .sandhi_nR import sandhi_nR
+except ImportError:  # direct script execution
+ from scharfsandhi import ScharfSandhi
+ from sandhi_nR import sandhi_nR
 
 class PreverbSandhi(ScharfSandhi):
  def sandhi(self,s):
@@ -71,12 +75,20 @@ class PreverbSandhi(ScharfSandhi):
   if dbg:
    old = super(PreverbSandhi,self).sandhi(s)
    if ans != old: 
-    print "DBG: %s. PreverbSandhi=>%s, ScharfSandhi=>%s" %(s, ans,old)
+    print("DBG: %s. PreverbSandhi=>%s, ScharfSandhi=>%s" %(s, ans,old))
   return ans
 
- def nR_sandhi_filter(self,pfx,root):
+ @staticmethod
+ def nR_sandhi_filter(pfx,root):
   """ Returns True if nR_sandhi SHOULD be applied
       Returns False if nR_sandhi SHOULD  NOT be applied
+
+      nR (Astadhyayi 8.4.17) is NOT a blanket rule on upasargas: it
+      applies only before the enumerated gadAdi roots, and MW attests
+      which prefix+root combinations take retroflex 'R'.  See issue #15:
+      prefixes such as 'parini'/'prani'/'paryanu' stay as PWG gives them
+      before most roots, and are retroflexed only where do_apply records
+      MW attestation.
   """
   # do_apply:  When nR_sandhi applied, the 'R' form is found in MW
   # Note that there may be other adjustments, as the root spelling is
@@ -95,8 +107,6 @@ class PreverbSandhi(ScharfSandhi):
    "pra-naS", 
    "atipra-naS", 
    "vipra-naS", 
-   "pari-naS", 
-   "pra-naS", 
    "paryA-nah", 
    "pari-nah", 
    "pra-nikz", 
@@ -124,23 +134,7 @@ class PreverbSandhi(ScharfSandhi):
    "pra-nud", 
    "atipra-nud", 
    "anupra-nud", 
-   "pari-nad", 
-   "nis-nam", 
-   "pari-nam", 
-   "pra-nam", 
-   "pari-nah", 
-   "nis-nij", 
-   "pra-nij", 
-   "pari-nI", 
-   "pra-nI", 
-   "pra-nu", 
-   "aBinis-nud", 
-   "pra-nud", 
    "ni-snA", 
-   "pari-nam", 
-   "vipari-nam", 
-   "pari-nI", 
-   "atipra-nI",
    "saMpra-nad", 
    "saMpra-nam", 
    "saMpra-naS", 
@@ -193,11 +187,7 @@ class PreverbSandhi(ScharfSandhi):
    "prod-mIl", 
    "pari-mnA", 
    "parinis-ci", 
-   "pra-nart", 
    "nis-naS", 
-   "pravi-naS", 
-   "pari-nid", 
-   "parinis-mA", 
    "paryanu-yuj", 
    "parinis-luW", 
    "parinis-vap", 
@@ -267,20 +257,20 @@ def write_preverbs(recs,fileout):
   dumb_pfxhw = pfx + hw
   if dumb_pfxhw != pfxhw:
    nadj = nadj+1
-   outadj = "ADJUST %03d: %s:%s:%s:%s  (dumb=%s)" %(nadj,L,hw,pfx,pfxhw,dumb_pfxhw)
+   outadj = "ADJUST %03d: %s:%s:%s:%s  (dumb=%s)" %(nadj,L,hw,pfx,pfxhw,dumb_pfxhw)  # noqa: F841
    try:
     #print outadj.encode('utf-8')
     pass
    except :
-    print "ERROR PRINTING for line=",n,rec.line
+    print("ERROR PRINTING for line=",n,rec.line)
  fout.close()
- print n,"records written to",fileout
- print nadj,"prefixed verbs required sandhi adjustments"
+ print(n,"records written to",fileout)
+ print(nadj,"prefixed verbs required sandhi adjustments")
 if __name__=="__main__":
  filein = sys.argv[1] # preverb1.txt
  fileout = sys.argv[2] # preverb1a.txt
  preverbrecs = init_preverbs(filein)
- print len(preverbrecs),"records from",filein
+ print(len(preverbrecs),"records from",filein)
  #sandhi = ScharfSandhi()
  sandhi = PreverbSandhi()
  err = sandhi.simple_sandhioptions('C')

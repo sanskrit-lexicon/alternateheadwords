@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pwgpreverb-nr-sandhi:
+    name: PWGpreverb nR sandhi regression (issue #15)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run regression suite
+        run: python3 -m unittest discover -s data/PWGpreverb -p 'test_issue15_*.py' -v
+      - name: Verify before/after evidence
+        run: python3 data/PWGpreverb/test_nR_pfx.py data/PWGpreverb/preverb1a.txt data/PWGpreverb/test_nR_pfx_verified.txt --check
